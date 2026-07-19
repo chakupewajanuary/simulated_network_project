@@ -9,7 +9,7 @@ class AgentProfile extends Model
 {
    protected $fillable = [
         'user_id', 'network_id','account_phone_number', 'agent_code', 
-        'tin', 'float_balance', 'commission_balance','password'
+        'tin','business_license', 'float_balance', 'commission_balance','password'
     ];
 
     public function user() { return $this->belongsTo(User::class); }

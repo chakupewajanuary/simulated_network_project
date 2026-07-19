@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('full_name');
             // $table->string('phone_number')->unique();
             $table->enum('id_type', ['NIDA', 'Passport', 'DriversLicense']);
-            $table->string('id_number')->unique();
+            $table->string('id_number');
             $table->timestamps();
         });
     }

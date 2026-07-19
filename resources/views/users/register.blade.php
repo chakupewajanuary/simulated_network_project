@@ -193,6 +193,14 @@
                 {{ session('errorTIN') }}
             </div>
         @endif
+
+        <label>Business License</label>
+        <input type="text" name="business_license">
+        @if(session('errorBusinessLicense'))
+            <div class="error-box">
+                {{ session('errorBusinessLicense') }}
+            </div>
+        @endif
     </div>
 
     <button type="submit">Register User</button>

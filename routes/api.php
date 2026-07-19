@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\NetworkController;
 use App\Http\Controllers\ApI\TransactionApiController;
+use App\Http\Controllers\API\CustomerApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,7 +19,7 @@ use App\Http\Controllers\ApI\TransactionApiController;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
-    
+
 });
 
 
@@ -29,4 +30,47 @@ Route::post('/verify-agent-account', [NetworkController::class, 'verifyAgent']);
 Route::post('/submit-transaction', [TransactionApiController::class, 'submitTransaction']);
 
 // get customer profile
-Route::post('/verify-customer', [TransactionApiController::class,'verifyCustomer']);
+Route::post('/verify-customer', [TransactionApiController::class, 'verifyCustomer']);
+
+// reverse transaction
+Route::post(
+    '/reverse-transaction',
+    [TransactionApiController::class, 'reverseTransaction']
+);
+
+
+
+
+// Customer APIs
+
+Route::post(
+    '/customer/login',
+    [CustomerApiController::class, 'login']
+);
+
+
+Route::post(
+    '/customer/dashboard',
+    [CustomerApiController::class, 'dashboard']
+);
+
+
+Route::post(
+    '/customer/transactions',
+    [CustomerApiController::class, 'transactions']
+);
+
+
+Route::post(
+    '/customer/balance',
+    [CustomerApiController::class, 'balance']
+);
+
+Route::post(
+    '/customer-withdrawal',
+    [CustomerApiController::class, 'customerWithdrawal']
+);
+Route::get(
+    '/customer-transactions/{id}',
+    [CustomerApiController::class, 'customerTransactions']
+);

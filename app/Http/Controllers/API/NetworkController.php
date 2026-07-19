@@ -16,6 +16,7 @@ class NetworkController extends Controller
 
         $nationalId = $request->national_id;
         $businessLicense = $request->business_license;
+        $tinnumber=$request->tin_number;
 
         $agent = AgentProfile::with('network', 'user')
             ->where('agent_code', $agentCode)
@@ -44,10 +45,17 @@ class NetworkController extends Controller
         }
 
         // Verify Business License (TIN)
-        if ($agent->tin !== $businessLicense) {
+        if ($agent->business_license !== $businessLicense) {
             return response()->json([
                 'success' => false,
                 'message' => 'Business license verification failed'
+            ], 401);
+        }
+        // Verify Business License (TIN)
+        if ($agent->tin !== $tinnumber) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Agent tin number verification failed'
             ], 401);
         }
 

@@ -18,6 +18,7 @@ return new class extends Migration
             $table ->string('account_phone_number')->unique();
             $table->string('agent_code')->unique(); // Till Number
             $table->string('tin');
+            $table->string('business_license');
             $table->decimal('float_balance', 15, 2)->default(0);
             $table->decimal('commission_balance', 15, 2)->default(0);
             $table->string('password');
