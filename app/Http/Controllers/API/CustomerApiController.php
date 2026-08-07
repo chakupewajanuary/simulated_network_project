@@ -108,7 +108,7 @@ class CustomerApiController extends Controller
 
                 'network_id' => $customer->network_id,
 
-                'network_name'=>$customer->network->network_name,
+                'network_name' => $customer->network->network_name,
 
 
                 'mpesa_balance' => $customer->mpesa_balance,
@@ -677,6 +677,22 @@ class CustomerApiController extends Controller
         return response()->json([
             'success' => true,
             'data' => $transactions
+        ]);
+    }
+
+    public function profile($id)
+    {
+        $customer = CustomerProfile::find($id);
+
+        if (!$customer) {
+            return response()->json([
+                'message' => 'Customer not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => $customer
         ]);
     }
 

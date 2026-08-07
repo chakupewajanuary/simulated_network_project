@@ -74,3 +74,7 @@ Route::get(
     '/customer-transactions/{id}',
     [CustomerApiController::class, 'customerTransactions']
 );
+Route::get(
+    '/customer-profile/{id}',
+    [CustomerApiController::class, 'profile']
+);
